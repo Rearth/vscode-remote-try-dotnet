@@ -1,550 +1,768 @@
-## Informationstechnologie I - Termin 7 Strukturierte Datentypen
+---
+title: Informationstechnologie I - Termin 7 Strukturierte Datentypen (T4SST1005)
+tags: Talk
+slideOptions:
+  transition: fade
+  theme: white
+  width: 1280
+  height: 720
+  margin: 0.04
+  center: false
+  minScale: 0.2
+  maxScale: 2
+---
+
+<!-- Layout für HackMD / reveal.js: feste 16:9-Fläche; Skalierung übernimmt reveal.js. -->
+<style>
+.reveal .slides {
+  font-size: 30px;
+  line-height: 1.3;
+  text-align: left;
+}
+.reveal .slides h1,
+.reveal .slides h2,
+.reveal .slides h3 {
+  text-transform: none;
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+.reveal .slides h1 { font-size: 48px; }
+.reveal .slides h2 { font-size: 42px; }
+.reveal .slides h3 { font-size: 34px; }
+.reveal .slides p { margin: 14px 0; }
+.reveal .slides ul,
+.reveal .slides ol {
+  display: block;
+  margin: 14px 0 14px 1.2em;
+}
+.reveal .slides li { margin: 8px 0; }
+.reveal .slides pre {
+  width: 100%;
+  margin: 18px 0;
+  font-size: 26px;
+  line-height: 1.25;
+  box-shadow: none;
+}
+.reveal .slides pre code {
+  max-height: none;
+  padding: 12px 16px;
+  line-height: inherit;
+}
+.reveal .slides :not(pre) > code { font-size: 0.9em; }
+.reveal .slides table {
+  width: 100%;
+  margin: 18px 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.reveal .slides th,
+.reveal .slides td { padding: 7px 12px; }
+.reveal .slides img {
+  max-height: 320px;
+  border: none;
+  box-shadow: none;
+}
+</style>
+
+## Informationstechnologie I (T4SST1005)
+
+### Termin 7: Strukturierte Datentypen
 
 David Waidner
 
+**Heute:** Werte in Arrays speichern, Arrays durchlaufen und Zustände mit Enums benennen.
+
 Note:
-- Begrüßung der Studierenden.
-- Kurzer Rückblick auf die letzte Stunde (primitive Datentypen, Variablen, Schleifen).
-- Heutiges Thema: Wie können wir viele zusammengehörige Daten effizient verwalten?
-- Einführung in strukturierte Datentypen: Arrays und Enums.
+- An Indizes und Schleifen aus Termin 5 erinnern
+- Bei Demos erst raten lassen, dann ausführen
+- Beispiele im Projekt jeweils ersetzen
 
 ---
 
-## Das Problem: Zu viele Daten
+## Das Problem: Zu viele einzelne Variablen
 
-Stellen Sie sich vor, Sie sollen die Noten von 5 Studierenden in Ihrem Programm speichern.
+Stellen Sie sich vor, Sie sollen die Noten von fünf Studierenden speichern.
 
 ```csharp
-// Das ist machbar, aber unpraktisch:
 int note1 = 1;
 int note2 = 3;
 int note3 = 2;
 int note4 = 1;
 int note5 = 2;
 
-// Wie würden Sie den Durchschnitt berechnen? Mühsam!
-// Was, wenn es 100 Studierende sind?
+Console.WriteLine(note1 + note2 + note3 + note4 + note5);
 ```
 
-Wir brauchen eine Möglichkeit, eine **Sammlung** von zusammengehörigen Daten unter **einem einzigen Namen** zu speichern.
+Für die Summe müssen wir jede Variable einzeln nennen. Was müssten wir bei 100 Noten ändern?
 
-**Die Lösung: Arrays**
+Mit einem **Array** fassen wir die Noten unter einem gemeinsamen Namen zusammen.
 
 Note:
-- Verdeutlichen Sie das Problem anhand des Beispiels. Fragen Sie die Studierenden, wie sie das Problem mit 100 Noten lösen würden.
-- Dies schafft die Motivation für das Konzept der Arrays.
-- Eine Variable ist wie ein einzelner Zettel. Ein Array ist wie ein ganzer Notizblock.
+- Fragen, wie man eine sechste Note ergänzen würde
+- Vom einzelnen Zettel zum Notizblock überleiten
 
 ---
 
-## Was ist ein Array? (Theorie)
+## Was ist ein Array?
 
-Ein Array ist ein Behälter für eine **feste Anzahl** von Werten des **gleichen Datentyps**.
+Stellen Sie sich eine Reihe nummerierter Schubladen vor. In jeder liegt eine Note. Ein solcher Platz heißt **Element**, seine Nummer heißt **Index**.
 
-Man kann es sich vorstellen wie:
-- Eine Kommode mit nummerierten Schubladen.
-- Eine Straße mit nummerierten Häusern.
-- Eine Liste von Einträgen.
+| Index | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Note | 1 | 3 | 2 | 1 | 2 |
 
-Jedes "Fach" (Element) im Array hat eine eindeutige Nummer, den sogenannten **Index**, über den wir es direkt ansprechen können.
+- Alle Elemente haben denselben Datentyp, hier `int`.
+- Beim Erstellen legen wir die Anzahl der Plätze fest. Diese Anzahl bleibt für das Array gleich.
+- Wie beim String beginnt der Index bei **0**.
 
-
+Eine Reihe mit einem Index pro Element heißt **eindimensionales Array (1D-Array)**.
 
 Note:
-- Die Analogie ist entscheidend für das erste Verständnis.
-- Betonen Sie die zwei wichtigsten Eigenschaften: **feste Größe** und **einheitlicher Datentyp**.
-- Das Bild hilft, das Konzept des Index visuell zu verankern.
+- Wo liegt die dritte Note? Den Index zeigen lassen
+- Beide Einsen haben ihren eigenen Platz
+
+---
+
+## 1D-Arrays deklarieren
+
+Eine **Deklaration** legt den Typ und den Namen einer Variable fest.
+
+```csharp
+int note;
+int[] noten;
+```
+
+- `int note` deklariert eine Variable für eine einzelne ganze Zahl.
+- `int[] noten` deklariert eine Variable für ein Array aus ganzen Zahlen.
+- `int` ist der **Elementtyp**. Mit `[]` wird daraus der Array-Typ.
+
+Auch andere Elementtypen sind möglich, etwa `string`, `double` oder `bool`. Die Plätze entstehen erst, wenn wir ein Array erstellen.
+
+Note:
+- Die eckigen Klammern beim Typ zeigen
+- Nach der Länge fragen: Sie ist hier noch offen
+
+---
+
+## 1D-Arrays erstellen
+
+Mit **`new`** erstellen wir ein Array. In `new int[5]` steht die Anzahl der Plätze in den Klammern. Das Ergebnis weisen wir `noten` zu.
+
+```csharp [1|2]
+int[] noten;
+noten = new int[5];
+```
+
+| Index | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Inhalt | 0 | 0 | 0 | 0 | 0 |
+
+C# füllt jeden Platz mit dem **Standardwert** des Elementtyps, hier `0`. Bei `bool` ist es `false`, bei `string` ist es `null` (es ist noch kein Text hinterlegt).
+
+Note:
+- Erst den Namen, dann die fünf Plätze zeigen
+- Die Länge des erstellten Arrays bleibt fest
+
+---
+
+## Deklaration und Startwerte in einer Zeile
+
+```csharp [1|2]
+int[] noten = new int[5];
+string[] namen = { "Anna", "Ben", "Clara" };
+```
+
+- **Die Anzahl ist bekannt:** `new int[5]` erstellt fünf Plätze mit dem Standardwert `0`.
+- **Die Werte sind schon bekannt:** Die Werte in `{ }` füllen das Array der Reihe nach. C# zählt hier drei Einträge und kennt den Typ aus `string[]`.
+
+Note:
+- Die zweite Schreibweise direkt bei der Deklaration zeigen
+- Vor den Werten darf hier `new string[]` wegfallen
+- Nach der Anzahl der Plätze in beiden Arrays fragen
+
+---
+
+## Ein Array-Element lesen
+
+Mit `namen[0]` greifen wir auf den ersten Platz zu. In den Klammern steht der Index, also die Position ab 0.
+
+```csharp [1|2|3]
+string[] namen = { "Anna", "Ben", "Clara" };
+string erstePerson = namen[0];
+Console.WriteLine(erstePerson);
+```
+
+| Index | 0 | 1 | 2 |
+|---|---|---|---|
+| Name | **Anna** | Ben | Clara |
+
+Die Ausgabe ist `Anna`. Der einzelne Wert hat den Elementtyp `string`.
+
+Note:
+- Von Index 0 in der Tabelle zur Ausgabe gehen
+- Als Nächstes namen[2] vorhersagen lassen
+
+---
+
+## Ein Array-Element ändern
+
+Steht `namen[1]` links vom `=`, schreiben wir an diesen Platz. Bei Strings konnten wir einzelne Zeichen lesen. Bei Arrays können wir einen Platz auch neu belegen.
+
+```csharp [1|2|3]
+string[] namen = { "Anna", "Ben", "Clara" };
+namen[1] = "Bob";
+Console.WriteLine(namen[1]);
+```
+
+| | Index 0 | Index 1 | Index 2 |
+|---|---|---|---|
+| Vor der Zuweisung | Anna | **Ben** | Clara |
+| Nach der Zuweisung | Anna | **Bob** | Clara |
+
+Note:
+- Zweiter Platz, Index 1
+- Nach der Länge vor und nach der Zuweisung fragen
+
+---
+
+## `Length` und gültige Indizes
+
+Wie beim String liefert **`.Length`** die Anzahl. Bei einem 1D-Array reicht der gültige Bereich von `0` bis `Length - 1`, sofern das Array Elemente hat.
+
+```csharp [1|2|3]
+string[] namen = { "Anna", "Ben", "Clara" };
+Console.WriteLine(namen.Length);             // 3
+Console.WriteLine(namen[namen.Length - 1]);  // Clara
+```
+
+Bei `namen[3]` gibt es keinen Platz mehr. Ein solcher Zugriff führt zur Laufzeit zu einer **`IndexOutOfRangeException`**.
+
+Note:
+- Anzahl 3 und letzter Index 2 gegenüberstellen
+- Ein leeres Array hat keinen gültigen Index
+- Für die Fehlerdemo namen[3] getrennt ausprobieren
 
 ---
 
 ## Wie Arrays im Speicher funktionieren
 
-Wenn Sie ein Array erstellen, reserviert der Computer einen **zusammenhängenden Speicherblock**. Alle Elemente liegen direkt hintereinander.
+Die Plätze eines Arrays liegen im Speicher direkt hintereinander. Bei einem `int[]` nimmt jeder Platz gleich viel Speicher ein.
 
-```csharp
-// Diese Anweisung...
-int[] zahlen = new int[4];
+```text
+Index:         0        1        2        3
+           ┌────────┬────────┬────────┬────────┐
+Wert:      │   12   │   25   │   18   │   31   │
+           └────────┴────────┴────────┴────────┘
+               ↑                          ↑
+             Start                     Ziel
 ```
 
-...führt dazu, dass im Speicher Platz für 4 ganze Zahlen direkt nacheinander geschaffen wird.
-
-Weil die Elemente geordnet nebeneinander liegen, kann der Computer die genaue Position eines Elements sofort berechnen (z.B. "gehe zur Startadresse + 3 mal die Größe eines Integers"). Man muss nicht erst die Liste durchsuchen.
+Für Index **3** rechnet der Computer **Startadresse + 3 × Größe eines `int`**. Der Index verrät direkt, wo das Element liegt. Das macht den Zugriff schnell.
 
 Note:
-- Dies ist eine vereinfachte technische Erklärung.
-- Es muss nicht im Detail verstanden werden, aber es hilft zu wissen, *warum* der Zugriff über den Index so effizient ist.
-- Der Begriff "zusammenhängender Speicherblock" ist das Schlüsselwort hier.
-
----
-
-## 1D-Arrays: Die Syntax der Deklaration
-
-Der erste Schritt zum erstellen eines Arrays ist die **Deklaration**.
-
-```csharp
-int[] noten;
-```
-
-- `int`: Das ist der **Datentyp der Elemente**, die im Array gespeichert werden sollen. In diesem Fall ganze Zahlen. Es könnte auch `string`, `double`, `bool` etc. sein.
-- `[]`: Diese eckigen Klammern sind das **Symbol für ein Array**. Sie sagen dem Compiler: "Achtung, `noten` ist keine einzelne Zahl, sondern eine Sammlung von Zahlen."
-- `noten`: Der frei gewählte **Name unserer Variable**.
-
-Note:
-- Zerlegen Sie die Syntax Stück für Stück.
-- Vergleichen Sie `int note;` mit `int[] noten;`, um den Unterschied klarzumachen.
-- An dieser Stelle existiert das Array noch nicht im Speicher, wir haben nur einen "Platzhalter" dafür geschaffen.
-
----
-
-## 1D-Arrays: Die Syntax der Initialisierung
-
-Nach der Deklaration müssen wir das Array im Speicher **erstellen** und ihm eine Größe geben. Das nennt man **Initialisierung**.
-
-```csharp
-// Deklaration
-int[] noten;
-
-// Initialisierung
-noten = new int[5];
-```
-
-- `new`: Das ist ein Schlüsselwort in C#. Es weist das System an, **neuen Speicherplatz** für etwas zu reservieren – in diesem Fall für unser Array.
-- `int[5]`: Wir sagen, dass wir ein Array vom Typ `int` mit einer **festen Größe** von 5 Elementen erstellen wollen.
-
-Nach dieser Zeile ist das Array im Speicher vorhanden und mit den Standardwerten für den Datentyp gefüllt (bei `int` ist das `0`).
-
-`noten` sieht jetzt so aus: `{ 0, 0, 0, 0, 0 }`
-
-Note:
-- Betonen, dass `new` den eigentlichen Speicher anfordert.
-- Die Größe ist ab hier **unveränderlich**. Das ist ein fundamentaler Unterschied zu Listen in anderen Programmiersprachen.
-- Zeigen Sie auf, was der Standardwert für andere Typen wäre (`false` für `bool`, `null` für `string`).
-
----
-
-## 1D-Arrays: Kombinierte Formen
-
-Meistens führt man Deklaration und Initialisierung in einem Schritt durch.
-
-**1. Kombinierte Deklaration und Initialisierung:**
-
-```csharp
-// Erstellt ein Array für 5 ganze Zahlen, alle mit dem Wert 0
-int[] noten = new int[5];
-```
-
----
-
-**2. Initialisierung mit direkter Wertzuweisung:**
-Wenn Sie die Werte bereits kennen, können Sie diese Abkürzung verwenden. C# ermittelt die Größe des Arrays automatisch.
-
-```csharp
-// Erstellt ein Array der Größe 3 mit den angegebenen Werten
-string[] namen = { "Anna", "Ben", "Clara" }; 
-```
-
-Dies ist die häufigste und praktischste Methode, wenn die Daten von Anfang an bekannt sind.
-
-Note:
-- Die zweite Form (Array-Initializer) ist sehr praktisch und sollte hervorgehoben werden.
-- Klären Sie, dass `new string[]` hier weggelassen werden kann, weil der Compiler den Typ aus der Deklaration kennt.
-
----
-
-## Zugriff auf Array-Elemente
-
-Der Zugriff auf einzelne Elemente erfolgt über ihren **Index** in eckigen Klammern `[]`. Die Zählung des Index beginnt immer bei **0**!
-- Das 1. Element hat den Index `0`.
-- Das 2. Element hat den Index `1`.
-- Das letzte Element hat den Index `Length - 1`.
-
-```csharp
-string[] namen = { "Anna", "Ben", "Clara" }; // Länge = 3, Indizes = 0, 1, 2
-
-// Lesen des ersten Elements (Index 0)
-Console.WriteLine(namen[0]); // Ausgabe: Anna
-
-// Ändern des zweiten Elements (Index 1)
-namen[1] = "Bob";
-
-// Was passiert hier?
-Console.WriteLine(namen[3]); // FEHLER!
-```
-Dieser Fehler wird `IndexOutOfRangeException` genannt, weil der Index 3 außerhalb des gültigen Bereichs (0 bis 2) liegt.
-
-
-Note:
-- Das Konzept des 0-basierten Index ist eine der häufigsten Fehlerquellen für Anfänger. Wiederholen Sie es mehrmals.
-- Visualisieren Sie die Indizes unter den Elementen: `{"Anna", "Ben", "Clara"}` -> `0, 1, 2`.
-- Erklären Sie den `IndexOutOfRangeException` explizit. Er wird jedem Studierenden früher oder später begegnen.
+- Die drei Abstände im Bild abzählen
+- Das Bild zeigt nur die Plätze für die Werte
 
 ---
 
 ## Übung 1: Einkaufsliste
 
-**Ziel:** Ein Array erstellen und mit Werten füllen.
+1. Erstellen Sie ein `string`-Array `einkaufsliste` mit vier Plätzen.
+2. Weisen Sie über die Indizes die Werte `"Milch"`, `"Brot"`, `"Butter"` und `"Eier"` zu.
+3. Geben Sie das Element an der dritten Stelle aus.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `string`-Array namens `einkaufsliste` mit einer festen Größe von 4.
-2.  Weisen Sie den vier Plätzen im Array nacheinander die Werte "Milch", "Brot", "Butter" und "Eier" zu. Verwenden Sie dafür den Index-Zugriff (`einkaufsliste[0] = ...`).
-3.  Geben Sie das Element an der dritten Stelle (Index 2) auf der Konsole aus.
+**Erwartete Ausgabe:** `Butter`
 
 Note:
-- Diese Übung festigt die grundlegende Syntax von Deklaration, Initialisierung und Zugriff.
-- Achten Sie darauf, dass die Studierenden den Unterschied zwischen der dritten *Stelle* und dem *Index* 2 verstehen.
+- Den dritten Platz im Zweifel aufzeichnen
+- Erst das Array erstellen, dann die Plätze füllen
 
 ---
 
 ## Übung 2: Lottozahlen
 
-**Ziel:** Ein Array direkt bei der Erstellung mit Werten initialisieren.
+1. Erstellen Sie ein `int`-Array `lottozahlen` mit den Werten `4, 8, 15, 16, 23, 42`. Verwenden Sie die Schreibweise mit `{ }`.
+2. Ändern Sie die zweite Zahl auf `9`.
+3. Geben Sie die erste und die letzte Zahl aus. Berechnen Sie den letzten Index mit `.Length`.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `int`-Array namens `lottozahlen`.
-2.  Initialisieren Sie es direkt mit den folgenden 6 Zahlen: `4, 8, 15, 16, 23, 42`. Verwenden Sie die `{}`-Syntax.
-3.  Ändern Sie die zweite Zahl (Index 1) auf den Wert `9`.
-4.  Geben Sie die erste und die letzte Zahl des Arrays auf der Konsole aus.
+**Erwartete Ausgabe:** `4` und `42`
 
 Note:
-- Hier wird die verkürzte Initialisierung geübt.
-- Die Aufgabe, die letzte Zahl auszugeben, kann zu einer Diskussion über `lottozahlen.Length - 1` führen.
+- Fragen, wie man die Änderung prüfen würde
+- Letzten Index vorrechnen lassen
 
 ---
 
-## Iteration mit der `for`-Schleife
+## Ein Array mit `for` durchlaufen
 
-Um alle Elemente eines Arrays zu verarbeiten (z.B. ausgeben oder summieren), nutzen wir Schleifen. Die `for`-Schleife ist ideal, wenn wir den Index benötigen.
+Was wäre, wenn wir alle Früchte ausgeben möchten? Wie bei einem String lassen wir die Schleifenvariable die gültigen Indizes abzählen.
 
-Jedes Array hat eine `.Length`-Eigenschaft, die uns seine Größe verrät.
+- **Start:** `i = 0` ist der erste Index.
+- **Bedingung:** `i < fruechte.Length` lässt nur gültige Indizes zu.
+- **Schritt:** `i++` zählt nach dem Durchlauf um 1 weiter.
 
-```csharp
-string[] fruechte = { "Apfel", "Banane", "Kirsche" }; // Length ist 3
-
-for (int i = 0; i < fruechte.Length; i++)
-{
-  // i durchläuft die Werte 0, 1, 2
-  Console.WriteLine("Index " + i + ": " + fruechte[i]);
-}
-```
-
----
-
-### Ablauf:
-
-```csharp
-string[] fruechte = { "Apfel", "Banane", "Kirsche" }; // Length ist 3
-
-for (int i = 0; i < fruechte.Length; i++)
-{
-  // i durchläuft die Werte 0, 1, 2
-  Console.WriteLine("Index " + i + ": " + fruechte[i]);
-}
-```
-
-1. `int i = 0`: Die Schleife startet mit Index 0.
-2. `i < fruechte.Length`: Die Bedingung (0 < 3) ist wahr.
-3. Der Code im Block wird ausgeführt. `fruechte[0]` wird ausgegeben.
-4. `i++`: `i` wird zu 1.
-5. Die Bedingung (1 < 3) ist wahr, `fruechte[1]` wird ausgegeben...
-6. ...bis `i` den Wert 3 hat. Die Bedingung (3 < 3) ist falsch und die Schleife endet.
-
-Note:
-- Die Kombination `for (int i = 0; i < array.Length; i++)` ist ein Standardmuster, das Studierende erkennen und anwenden können sollten.
-- Erklären Sie `.Length` als sehr nützlichen Helfer, damit man die Größe nicht manuell im Kopf behalten muss.
-
----
-
-## Iteration mit der `foreach`-Schleife
-
-Wenn Sie den Index nicht benötigen und nur jedes Element einmal ansehen wollen, ist die `foreach`-Schleife einfacher und lesbarer.
-
-```csharp
+```csharp [1|2|4|2|4|2|4|2]
 string[] fruechte = { "Apfel", "Banane", "Kirsche" };
+for (int i = 0; i < fruechte.Length; i++)
+{
+    Console.WriteLine("Index " + i + ": " + fruechte[i]);
+}
+```
 
+Note:
+- Erst den nächsten Index raten lassen
+- Nach jedem Durchlauf die Bedingung erneut prüfen
+
+---
+
+## Was passiert bei jedem Durchlauf?
+
+`fruechte.Length` ist `3`. Die Position steht in `i`, der Wert an dieser Position steht in `fruechte[i]`.
+
+| `i` | `i < 3` | Wert aus dem Array | Ausgabe |
+|---|---|---|---|
+| 0 | `true` | `"Apfel"` | `Index 0: Apfel` |
+| 1 | `true` | `"Banane"` | `Index 1: Banane` |
+| 2 | `true` | `"Kirsche"` | `Index 2: Kirsche` |
+| 3 | `false` | – | Schleife endet |
+
+Note:
+- Nach dem Ergebnis von <= statt < fragen
+- Bei einem leeren Array ist die Bedingung sofort falsch
+
+---
+
+## Ein Array mit `foreach` durchlaufen
+
+Aus Termin 5 kennen Sie `foreach` für alle Zeichen eines Strings. Bei einem Array liefert die Schleife pro Durchlauf direkt den nächsten **Elementwert**.
+
+```csharp [1|2|4]
+string[] fruechte = { "Apfel", "Banane", "Kirsche" };
 foreach (string eineFrucht in fruechte)
 {
-  // 'eineFrucht' ist nacheinander "Apfel", dann "Banane", dann "Kirsche"
-  Console.WriteLine("Leckere Frucht: " + eineFrucht);
+    Console.WriteLine("Leckere Frucht: " + eineFrucht);
 }
 ```
-**Wie man es liest:** "Für jeden `string` `eineFrucht` im Array `fruechte`, tue folgendes..."
 
-**Vorteile:**
-- Kürzer und weniger fehleranfällig (keine Index-Fehler).
-- Sehr klar in seiner Absicht: Alle Elemente durchlaufen.
+Lesen Sie den Kopf so: „Für jeden `string` `eineFrucht` im Array `fruechte` …“
 
-**Nachteil:**
-- Man kann die Elemente des Arrays nicht direkt verändern. Es ist eine reine Lese-Schleife.
-
-**Wichtig**: eineFrucht ist eine Kopie des Wertes. Wenn Sie eineFrucht ändern, bleibt das Array unverändert!
+`eineFrucht` enthält nacheinander `"Apfel"`, `"Banane"` und `"Kirsche"`. Die Schleife liefert den Wert ohne Index. C# erlaubt keine Zuweisung an die Schleifenvariable.
 
 Note:
-- `foreach` ist die bevorzugte Wahl für reines Durchlaufen.
-- Analog zur "foreach" iteration eines strings. Dieses wird intern ähnlich zu einem array von chars behandelt.
-- Die Namensgebung der temporären Variable (`eineFrucht`) ist wichtig. Es sollte immer die Einzahl des Array-Namens sein, um die Lesbarkeit zu erhöhen.
+- Einzahl für den Wert, Mehrzahl fürs Array
+- Fragen, welche Zeile beim zweiten Durchlauf erscheint
+
+---
+
+## Mit `for` mehrere Elemente ändern
+
+Wenn wir Plätze ändern oder ihre Position mit ausgeben wollen, brauchen wir den Index. Hier bekommt jedes Element einen Punkt dazu.
+
+```csharp [1|2|4|2|4]
+int[] punkte = { 2, 4 };
+for (int i = 0; i < punkte.Length; i++)
+{
+    punkte[i] = punkte[i] + 1;
+}
+```
+
+| Zustand | Index 0 | Index 1 |
+|---|---|---|
+| Am Anfang | 2 | 4 |
+| Nach `i = 0` | **3** | 4 |
+| Nach `i = 1` | 3 | **5** |
+
+Note:
+- Rechts lesen und rechnen, links speichern
+- Bei i = 1 den zweiten Platz zeigen
 
 ---
 
 ## Übung 3: Alle Personen begrüßen
 
-**Ziel:** Ein Array mit einer `foreach`-Schleife durchlaufen.
-
-**Aufgaben:**
-1.  Erstellen Sie ein `string`-Array `freunde` mit den Namen von drei Ihrer Freunde.
-2.  Schreiben Sie eine `foreach`-Schleife, die jeden Namen aus dem Array ausgibt.
-3.  Die Ausgabe sollte für jeden Freund "Hallo, [Name]!" lauten, wobei `[Name]` der jeweilige Name aus dem Array ist.
+1. Erstellen Sie ein `string`-Array `freunde` mit drei Namen.
+2. Geben Sie mit `foreach` für jeden Namen eine Begrüßung aus.
+3. Verwenden Sie das Format `Hallo, Anna!` mit dem jeweiligen Namen.
 
 Note:
-- Diese Übung zeigt den Vorteil der `foreach`-Schleife für einfache Lese-Operationen.
-- Sie ist ideal, um die Syntax von `foreach` zu verinnerlichen.
+- Nach der Variable für den aktuellen Namen fragen
+- Eine Zeile pro Name
 
 ---
 
 ## Übung 4: Notendurchschnitt berechnen
 
-**Ziel:** Mit einer `for`-Schleife die Summe der Elemente eines Arrays berechnen.
+1. Erstellen Sie ein `int`-Array `testNoten` mit den Werten `1, 3, 2, 1, 4`.
+2. Legen Sie vor der Schleife eine `double`-Variable `summe` mit dem Startwert `0` an.
+3. Addieren Sie in einer `for`-Schleife jede Note zu `summe`. Geben Sie die Summe nach der Schleife aus.
+4. **Bonus:** Geben Sie auch den Durchschnitt aus (`summe / testNoten.Length`).
 
-**Aufgaben:**
-1.  Erstellen Sie ein `int`-Array `testNoten` mit den Werten `1, 3, 2, 1, 4`.
-2.  Erstellen Sie eine `double`-Variable `summe` und initialisieren Sie sie mit `0`.
-3.  Schreiben Sie eine `for`-Schleife, die alle Noten im Array zu `summe` addiert.
-4.  Geben Sie am Ende die Gesamtsumme auf der Konsole aus.
-5.  **Bonus:** Berechnen und geben Sie auch den Durchschnitt aus (`summe / testNoten.Length`).
+**Zum Prüfen:** Summe 11, Durchschnitt 2,2.
 
 Note:
-- Hier wird bewusst eine `for`-Schleife nahegelegt, obwohl `foreach` auch ginge.
-- Die Aufgabe erfordert eine Hilfsvariable (`summe`), ein häufiges Muster.
-- Der Bonus erfordert eine Typumwandlung (implizit, da `summe` ein `double` ist), was ein guter Diskussionspunkt ist.
+- Die Summe soll über alle Durchläufe erhalten bleiben
+- double für den Durchschnitt mit Nachkommastellen
 
 ---
 
-## 2D-Arrays: Tabellen und Gitter
+## 2D-Arrays: Von der Reihe zur Tabelle
 
-Ein zweidimensionales (2D) Array speichert Daten in einer Tabellenstruktur mit **Zeilen und Spalten**.
-Perfekt für:
-- Ein Schachbrett
-- Ein Tic-Tac-Toe-Spielfeld
-- Einen Sitzplan
+Ein Sitzplan hat mehrere Reihen mit jeweils gleich vielen Plätzen. Zur Platzangabe brauchen wir zwei Zahlen: die **Zeile** und die **Spalte**.
 
-```csharp
-// Ein 2D-Array für ein Spielfeld
-int[,] spielfeld;
-```
+| | Spalte 0 | Spalte 1 | Spalte 2 |
+|---|---|---|---|
+| Zeile 0 | Anna | Ben | Clara |
+| Zeile 1 | **Dana** | Emil | Fatima |
 
-**Die Syntax:**
-- `int`: Der Datentyp der Elemente.
-- `[,]`: Das Komma in den Klammern signalisiert, dass es sich um ein **2D**-Array handelt (zwei Dimensionen).
-- `spielfeld`: Der Name der Variable.
+Dana sitzt in **Zeile 1, Spalte 0**. Beide Indizes beginnen bei 0. In unseren Tabellen steht die Zeile zuerst.
+
+Ein **zweidimensionales Array (2D-Array)** speichert ein solches Gitter. Andere Beispiele sind ein Schachbrett und ein Tic-Tac-Toe-Feld.
 
 Note:
-- Nutzen Sie die Analogie zur Excel-Tabelle oder einem Koordinatensystem.
-- Die Anzahl der Kommas bestimmt die Dimension: `[]` = 1D, `[,]` = 2D, `[,,]` = 3D usw.
+- Einen Namen nennen und beide Indizes zeigen lassen
+- Sitzreihe entspricht der Tabellenzeile
 
 ---
 
-## 2D-Arrays: Initialisierung
+## Ein 2D-Array deklarieren und erstellen
 
-**Initialisierung:**
-Wir müssen die Anzahl der Zeilen und Spalten angeben.
-
-```csharp
-// Ein Gitter mit 3 Zeilen und 4 Spalten
-int[,] matrix = new int[3, 4]; 
+```csharp [1|2]
+int[,] matrix;
+matrix = new int[2, 3];
 ```
 
-Die erste Zahl ist die länge in der ersten Dimension (3), die zweite in der 2. Dimension (4)
+- Das Komma in `int[,]` steht für zwei Dimensionen.
+- `new int[2, 3]` gibt die Größe an: zwei Zeilen mit jeweils drei Spalten.
+
+| | Spalte 0 | Spalte 1 | Spalte 2 |
+|---|---|---|---|
+| Zeile 0 | 0 | 0 | 0 |
+| Zeile 1 | 0 | 0 | 0 |
+
+Auch hier startet jeder Platz mit dem Standardwert `0`.
+
+Note:
+- [] für 1D, [,] für 2D, [,,] für 3D zeigen
+- Fragen, wie viele Plätze 2 × 3 ergibt
 
 ---
 
-### Initialisierung mit Werten:
-Man verwendet geschweifte Klammern für jede Zeile.
+## Ein 2D-Array mit Werten füllen
 
-```csharp
-int[,] zahlenMatrix = 
+Wenn die Werte bekannt sind, können wir wie beim 1D-Array einen **Initialisierer** mit geschweiften Klammern verwenden. Hier bekommt jede Zeile ein eigenes Klammerpaar.
+
+```csharp [1-2|3|4]
+int[,] matrix =
 {
-  { 1, 2, 3 },  // Zeile 0
-  { 4, 5, 6 }   // Zeile 1
+    { 1, 2, 3 },
+    { 4, 5, 6 }
 };
 ```
 
-Das Ergebnis hat die Dimensionen [2, 3]
-
-**Zugriff**:
-Man benötigt zwei Indizes: `[zeile, spalte]`. Beide beginnen bei 0.
-
-```csharp
-// Zugriff auf die 5 (Zeile 1, Spalte 1)
-int wert = zahlenMatrix[1, 1]; 
-Console.WriteLine(wert); // Ausgabe: 5
-```
+Die äußeren Klammern umfassen die ganze Tabelle. C# erkennt zwei Zeilen mit je drei Spalten. Jede Zeile muss gleich viele Werte haben.
 
 Note:
-- Eselsbrücke: "Zeile zuerst, Spalte später" (wie bei ZS).
-- Zeichnen Sie die `zahlenMatrix` an die Tafel und zeigen Sie, wie die Indizes `[1, 1]` auf die 5 zeigen.
+- Die erste und zweite Zeile im Code zeigen
+- Kommas zwischen Werten und zwischen Zeilen zeigen
 
 ---
 
-## 2D-Arrays durchlaufen
+## Ein Feld über Zeile und Spalte finden
 
-Um jedes Element in einem 2D-Array zu besuchen, brauchen wir zwei verschachtelte `for`-Schleifen:
-- Die äußere Schleife für die **Zeilen**.
-- Die innere Schleife für die **Spalten**.
+Mit `matrix[zeile, spalte]` wählen wir ein Element aus. Wir lesen oder ändern es genauso wie ein Element im 1D-Array.
 
-Um die Anzahl der Zeilen und Spalten zu bekommen, nutzen wir `Array.GetLength()`:
-- `matrix.GetLength(0)` gibt die Anzahl der Zeilen (1. Dimension).
-- `matrix.GetLength(1)` gibt die Anzahl der Spalten (2. Dimension).
-
-```csharp
+```csharp [1|2|3|4]
 int[,] matrix = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(matrix[1, 0]); // 4
+matrix[1, 0] = 9;
+Console.WriteLine(matrix[1, 0]); // 9
+```
 
-// Äußere Schleife für die Zeilen (z = 0 bis 1)
-for (int z = 0; z < matrix.GetLength(0); z++)
+| | Spalte 0 | Spalte 1 | Spalte 2 |
+|---|---|---|---|
+| Zeile 0 | 1 | 2 | 3 |
+| Zeile 1 | **9** | 5 | 6 |
+
+Note:
+- Erst zur zweiten Zeile, dann zur ersten Spalte zeigen
+- Was würde matrix[0, 1] liefern?
+
+---
+
+## Wie viele Zeilen und Spalten gibt es?
+
+Wenn wir die Tabelle ablaufen wollen, brauchen wir die Anzahl der Zeilen und die Anzahl der Spalten. Mit **`GetLength`** fragen wir die Länge einer Dimension ab. Die Nummer der Dimension beginnt ebenfalls bei 0.
+
+```csharp [1|2|3|4]
+int[,] matrix = { { 1, 2, 3 }, { 4, 5, 6 } };
+Console.WriteLine(matrix.GetLength(0)); // 2 Zeilen
+Console.WriteLine(matrix.GetLength(1)); // 3 Spalten
+Console.WriteLine(matrix.Length);       // 6 Elemente insgesamt
+```
+
+Hier sind die Zeilenindizes `0` und `1` gültig. Die Spaltenindizes reichen von `0` bis `2`.
+
+Note:
+- Dimension 0 bedeutet Zeilenanzahl, nicht Zeile 0
+- 2 × 3 ergibt die Gesamtzahl 6
+
+---
+
+## Ein 2D-Array Zeile für Zeile ausgeben
+
+Die **äußere Schleife** wählt eine Zeile. Die **innere Schleife** läuft für jede neue Zeile wieder ab Spalte 0. `Console.Write` bleibt in derselben Ausgabezeile. `Console.WriteLine()` ohne Wert beginnt eine neue.
+
+```csharp [1|2|4|6|4|6|4|6|4|8|2]
+int[,] matrix = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int zeile = 0; zeile < matrix.GetLength(0); zeile++)
 {
-    // Innere Schleife für die Spalten (s = 0 bis 2)
-    for (int s = 0; s < matrix.GetLength(1); s++)
+    for (int spalte = 0; spalte < matrix.GetLength(1); spalte++)
     {
-        Console.Write(matrix[z, s] + " ");
+        Console.Write(matrix[zeile, spalte] + " ");
     }
-    Console.WriteLine(); // Neue Zeile nach jeder Zeile
+    Console.WriteLine();
 }
 ```
 
 Note:
-- Erklären Sie `GetLength(dimension)` sorgfältig. Es ist die robustere Methode im Vergleich zu `.Length` bei mehrdimensionalen Arrays.
-- Führen Sie den Code schrittweise im Kopf oder an der Tafel aus, um zu zeigen, wie die Schleifen das Gitter "abscannen".
+- Die Zugriffe in der ersten Zeile mitsprechen
+- Zeilenumbruch nach der inneren Schleife zeigen
 
 ---
 
-## Übung 5: Tic-Tac-Toe-Feld (einfach)
+## Was passiert beim Wechsel der Zeile?
 
-**Ziel:** Ein 2D-Array erstellen und einen Wert darin platzieren.
+| Schritt | `zeile` | Zugriff in der inneren Schleife | Ausgabezeile |
+|---|---|---|---|
+| Erste Zeile | 0 | `[0, 0]` → `[0, 1]` → `[0, 2]` | `1 2 3` |
+| Zweite Zeile | 1 | `[1, 0]` → `[1, 1]` → `[1, 2]` | `4 5 6` |
 
-**Aufgaben:**
-1.  Erstellen Sie ein `char` 2D-Array namens `spielfeld` mit 3 Zeilen und 3 Spalten.
-2.  Platzieren Sie das Zeichen 'X' in der Mitte des Feldes (Zeile 1, Spalte 1).
-3.  Platzieren Sie das Zeichen 'O' in der Ecke oben links (Zeile 0, Spalte 0).
-4.  Geben Sie das Gesamte Spielfeld auf der Console aus (mittels 2 verschachtelten Schleifen)
-
-Note:
-- Diese Aufgabe festigt die Syntax für die Erstellung und den Zugriff auf 2D-Arrays.
-- Sie ist die direkte Vorbereitung für die finale, größere Übung.
-
----
-
-## Das Problem mit "magischen Zahlen"
-
-Stellen Sie sich vor, Sie programmieren den Status einer Bestellung. Sie könnten Zahlen verwenden:
-
-```csharp
-int status = 2; // Was bedeutet 2? In Bearbeitung? Versendet? Storniert?
-
-if (status == 0) { Console.WriteLine("Bestellung ist neu."); }
-else if (status == 1) { Console.WriteLine("Wird bearbeitet."); }
-else if (status == 2) { Console.WriteLine("Versendet."); }
-
-// Das ist schwer lesbar und fehleranfällig. Was, wenn jemand 'status = 5' eingibt?
+```text
+1 2 3
+4 5 6
 ```
 
-Diese "nackten" Zahlen im Code, deren Bedeutung nicht sofort klar ist, nennt man **magische Zahlen**. Sie sollten vermieden werden.
-
-**Die Lösung: Enums**
+Während des inneren Durchlaufs bleibt der Zeilenindex gleich. Beim nächsten Durchlauf der äußeren Schleife beginnt der Spaltenindex wieder bei 0.
 
 Note:
-- Das Konzept der "Magic Numbers" ist sehr wichtig für sauberen Code.
-- Lassen Sie die Studierenden selbst überlegen, warum der Code schlecht ist. (Schlechte Lesbarkeit, keine Typsicherheit).
+- Den Zugriff nach [0, 2] vorhersagen lassen
+- Eine Ausgabezeile am Gitter entlang zeigen
 
 ---
 
-## Enums: Zahlen einen Namen geben
+## Übung 5: Tic-Tac-Toe-Feld
 
-Ein `enum` (Aufzählung) ist ein eigener Datentyp, der aus einer festen Menge von benannten Konstanten besteht. Er macht Code selbsterklärend.
+1. Erstellen Sie ein `char`-Array `spielfeld` mit drei Zeilen und drei Spalten.
+2. Füllen Sie das Feld mit Punkten (`'.'`). Platzieren Sie dann `'X'` in der Mitte und `'O'` oben links.
+3. Geben Sie das Feld mit zwei verschachtelten `for`-Schleifen aus.
 
-**Die Syntax der Definition:**
+```text
+O . .
+. X .
+. . .
+```
+
+Note:
+- Positionen vor dem Schreiben aufzeichnen
+- Punkt macht ein freies Feld in der Ausgabe sichtbar
+
+---
+
+## Zusatzübung: Sitzplan
+
+1. Legen Sie mit einem 2D-Array einen Sitzplan mit zwei Zeilen und vier Spalten an. Eine `0` steht für einen freien Platz, eine `1` für einen belegten.
+2. Belegen Sie den vierten Platz in der ersten Zeile und den ersten Platz in der zweiten Zeile.
+3. Geben Sie beide Zeilen mit verschachtelten Schleifen aus.
+
+```text
+0 0 0 1
+1 0 0 0
+```
+
+Note:
+- Die Plätze in Indizes übersetzen lassen
+- Vier Spalten machen vertauschte Schleifengrenzen sichtbar
+
+---
+
+## Das Problem mit „magischen Zahlen“
+
+Eine Bestellung ist neu, in Bearbeitung, versendet oder storniert. Wir könnten jedem Zustand eine Zahl zuordnen.
 
 ```csharp
+int status = 2;
+
+if (status == 2)
+{
+    Console.WriteLine("Ihre Bestellung ist auf dem Weg!");
+}
+```
+
+Was bedeutet die `2` in der Bedingung? Eine Zahl, deren Bedeutung sich erst aus dem Kontext erschließt, heißt hier **magische Zahl**. Außerdem könnte jemand versehentlich auch `5` zuweisen.
+
+Mit einem **Enum** geben wir den Zuständen Namen und fassen sie in einem eigenen Typ zusammen.
+
+Note:
+- Nach der Bedeutung der 2 fragen, bevor die Ausgabe gelesen wird
+- Fragen, was beim Status 5 passieren würde
+
+---
+
+## Ein Enum definieren
+
+Ein **Enum** (Aufzählungstyp) beschreibt eine feste Auswahl benannter Werte. Für einen Bestellstatus nennen wir den Typ `Bestellstatus`. Die Namen in den Klammern sind seine **Konstanten**, also festgelegte Werte.
+
+```csharp [1|3-6]
 enum Bestellstatus
 {
-  Neu,           // hat intern den Wert 0
-  InBearbeitung, // hat intern den Wert 1
-  Versendet,     // hat intern den Wert 2
-  Storniert      // hat intern den Wert 3
+    Neu,            // 0
+    InBearbeitung,  // 1
+    Versendet,      // 2
+    Storniert       // 3
 }
 ```
-**Was bedeuten die Teile?**
-- `enum`: Das Schlüsselwort, um eine Aufzählung zu definieren.
-- `Bestellstatus`: Der Name unseres neuen Datentyps.
-- `{ ... }`: Innerhalb der Klammern stehen die möglichen Werte als Namen.
+
+Ohne eigene Zahlenangaben verwendet C# hier `int`-Werte ab 0. In unseren Konsolenprogrammen steht die Typdefinition in `Program.cs` **unter** den Anweisungen des Hauptprogramms.
 
 Note:
-- Erklären Sie, dass der Compiler den Namen automatisch die Zahlen 0, 1, 2, ... zuweist.
-- Der Hauptvorteil ist die Lesbarkeit und die "IntelliSense"-Unterstützung in der Entwicklungsumgebung.
+- Typname und einzelne Werte zeigen
+- Für die Live-Demo die Definition ans Dateiende setzen
 
 ---
 
-## Enums im Einsatz
+## Einen Enum-Wert speichern und prüfen
 
-Nach der Definition können wir unseren neuen Datentyp wie jeden anderen verwenden.
+Mit **`Bestellstatus.Versendet`** wählen wir einen Wert aus dem Typ `Bestellstatus`. In der Bedingung vergleichen wir den aktuellen Status mit diesem Namen.
 
-```csharp
-// Wir erstellen eine Variable vom Typ Bestellstatus
+```csharp [1|2|3|5]
 Bestellstatus aktuellerStatus = Bestellstatus.Versendet;
+Console.WriteLine(aktuellerStatus);
+if (aktuellerStatus == Bestellstatus.Versendet)
+{
+    Console.WriteLine("Ihre Bestellung ist auf dem Weg!");
+}
+```
 
-Console.WriteLine("Der Status ist: " + aktuellerStatus); // Ausgabe: Versendet
+Die erste Ausgabe ist `Versendet`. Der Compiler prüft den Typ und meldet bei einer direkten Zuweisung wie `aktuellerStatus = 5;` einen Fehler.
 
-// Enums sind perfekt für switch-Anweisungen
+Note:
+- Beim Punkt die Vorschläge der Entwicklungsumgebung zeigen
+- Durch ausdrückliche Umwandlung sind auch Werte ohne Namen möglich
+
+---
+
+## Wie funktioniert `switch`?
+
+`switch` wertet die Auswahl in den runden Klammern aus. Ein `case` legt fest, was bei einem bestimmten Wert passiert. `default` greift, wenn kein Fall passt. Nach `break` geht es hinter dem `switch` weiter.
+
+```csharp [1|2|4|7|8-9]
+string auswahl = "Hilfe";
+switch (auswahl)
+{
+    case "Start":
+        Console.WriteLine("Start gewählt.");
+        break;
+    case "Hilfe":
+        Console.WriteLine("Hilfe gewählt.");
+        break;
+    default:
+        Console.WriteLine("Auswahl unbekannt.");
+        break;
+}
+```
+
+Note:
+- Erst die Ausgabe für Hilfe vorhersagen lassen
+- Auswahl auf Ende ändern und den default-Zweig zeigen
+
+---
+
+## Mit `switch` mehrere Fälle unterscheiden
+
+Dasselbe Muster funktioniert mit einem Enum. Jeder `case` verwendet einen benannten Wert aus `Bestellstatus`.
+
+```csharp [1|2|7|8-9]
+Bestellstatus aktuellerStatus = Bestellstatus.Versendet;
 switch (aktuellerStatus)
 {
     case Bestellstatus.Neu:
         Console.WriteLine("Ihre Bestellung wurde entgegengenommen.");
         break;
-
     case Bestellstatus.Versendet:
         Console.WriteLine("Ihre Bestellung ist auf dem Weg!");
         break;
-    
     default:
         Console.WriteLine("Status: " + aktuellerStatus);
         break;
 }
 ```
-<!--.element: class="stretch" -->
-
-Der Code ist jetzt **typsicher** (Sie können keinen ungültigen Wert zuweisen) und **leicht verständlich**.
 
 Note:
-- Zeigen Sie, wie viel lesbarer der `switch`-Block im Vergleich zum `if-else` mit Zahlen ist.
-- Betonen Sie den Sicherheitsaspekt: Eine Variable vom Typ `Bestellstatus` kann nur einen der definierten Werte annehmen. `aktuellerStatus = 5;` würde einen Compiler-Fehler erzeugen.
+- Erst Versendet, dann Storniert durchspielen
+- Definition von Bestellstatus ans Dateiende setzen
 
 ---
 
 ## Übung 6: Ampelsteuerung
 
-**Ziel:** Einen `enum` für einen einfachen Zustand definieren und verwenden.
-
-**Aufgaben:**
-1.  Definieren Sie einen `enum` namens `Ampelphase` mit den Werten `Rot`, `Gelb`, `Gruen`.
-2.  Erstellen Sie eine Variable `aktuellePhase` vom Typ `Ampelphase` und weisen Sie ihr den Wert `Ampelphase.Gruen` zu.
-3.  Schreiben Sie eine `if`-Anweisung, die prüft, ob `aktuellePhase` gleich `Ampelphase.Gruen` ist.
-4.  Wenn die Bedingung zutrifft, geben Sie "Du darfst gehen!" auf der Konsole aus.
+1. Definieren Sie den Typ `Ampelphase` mit den Werten `Rot`, `Gelb` und `Gruen`.
+2. Erstellen Sie im Hauptprogramm die Variable `aktuellePhase` vom Typ `Ampelphase`. Weisen Sie ihr `Ampelphase.Gruen` zu.
+3. Prüfen Sie mit `if`, ob die Ampel grün ist. Geben Sie in diesem Fall `Du darfst gehen!` aus.
+4. Testen Sie Ihr Programm auch mit `Ampelphase.Rot`.
 
 Note:
-- Eine sehr grundlegende Übung, um die Enum-Syntax und den Vergleich zu festigen.
-- Dies zeigt den praktischen Nutzen von Enums zur Darstellung von Zuständen.
+- Typdefinition ans Dateiende
+- Mit Rot bleibt die Ausgabe aus
 
 ---
 
 ## Übung 7: Interaktives Tic-Tac-Toe
 
-**Ziel:** Eine primitive, partiell spielbare Version von Tic-Tac-Toe erstellen.
+Bauen Sie das Feld aus Übung 5 zu einem Spiel aus, bei dem zwei Personen abwechselnd ein Zeichen setzen.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `char` 2D-Array `spielfeld` (3x3) und füllen Sie es mit Leerzeichen (`' '`).
-2.  Erstellen Sie eine `char` Variable `aktuellerSpieler` und setzen Sie sie auf `'X'`.
-3.  Starten Sie eine Endlosschleife (`while (true)`).
-4.  **Innerhalb der Schleife:**
-    a. Geben Sie das aktuelle Spielfeld mit verschachtelten `for`-Schleifen aus.
-    b. Fragen Sie den aktuellen Spieler nach seinem Zug (z.B. "Spieler X, gib Zeile und Spalte ein (z.B. 1 1):").
-    c. Lesen Sie die Eingabe des Benutzers mit `Console.ReadLine()`.
-    d. Zerlegen Sie die Eingabe in zwei Zahlen für Zeile und Spalte. **Tipp:** `input.Split(' ')` und `int.Parse()`. Denken Sie daran, 1 abzuziehen, um auf den Array-Index (0-2) zu kommen!
-    e. Setzen Sie das Zeichen von `aktuellerSpieler` an die eingegebene Position im `spielfeld`.
-    f. Wechseln Sie den Spieler: Wenn `aktuellerSpieler` 'X' war, wird er 'O', ansonsten wird er wieder 'X'.
+1. Erstellen Sie ein `char`-Array `spielfeld` mit drei Zeilen und drei Spalten. Füllen Sie es mit Leerzeichen (`' '`).
+2. Legen Sie eine `char`-Variable `aktuellerSpieler` an. Starten Sie mit `'X'`.
+3. `while` wiederholt einen Block, solange die Bedingung wahr ist. Starten Sie mit `while (true)` eine Schleife, deren Bedingung immer wahr ist. Geben Sie darin das Feld mit zwei verschachtelten `for`-Schleifen aus.
+4. Ergänzen Sie danach in derselben Schleife die Eingabe und den Spielerwechsel.
+
+Note:
+- Erst das leere Feld einmal ausgeben lassen
+- Die Endlosschleife erst beim Einlesen ausprobieren
+- Spiel in der Konsole mit Strg+C beenden
+
+---
+
+## Einen Zug als Text einlesen
+
+Die Eingabe `2 1` meint die **zweite Zeile und die erste Spalte**. `Split(' ')` trennt den Text an Leerzeichen und liefert die Teile `"2"` und `"1"` in einem `string[]`. `int.Parse` wandelt gültigen Zahlentext in eine ganze Zahl um.
+
+```csharp [1-2|3-4|5]
+string eingabe = "2 1";
+string[] teile = eingabe.Split(' ');
+int zeile = int.Parse(teile[0]) - 1;
+int spalte = int.Parse(teile[1]) - 1;
+Console.WriteLine(zeile + ", " + spalte); // 1, 0
+```
+
+Beim Spielen kommt der Text von `Console.ReadLine()`. Von jeder eingegebenen Position ziehen wir **1** ab, weil der Array-Index bei 0 beginnt.
+
+Note:
+- Erst die Textteile, dann die Zahlen zeigen
+- In dieser Version genau ein Leerzeichen als Trenner
+
+---
+
+## Übung 7: Einen Zug ausführen
+
+Ergänzen Sie nach der Spielfeldausgabe in der Schleife:
+
+1. Fragen Sie den aktuellen Spieler nach Zeile und Spalte (`1` bis `3`). Lesen Sie eine Zeile mit `Console.ReadLine()`.
+2. Zerlegen Sie die Eingabe mit `Split(' ')`, wandeln Sie die Teile mit `int.Parse` um und ziehen Sie je `1` ab.
+3. Setzen Sie das Spielzeichen im Feld. Wechseln Sie mit `if` und `else` zwischen `'X'` und `'O'`.
+
+**Test:** `X` spielt `2 1`, danach spielt `O` den Zug `1 3`. In dieser Version spielen Sie mit gültigen Eingaben auf freie Felder.
+
+Note:
+- Eingabe 2 1 auf dem Gitter zeigen lassen
+- Nach zwei Zügen müssen beide Zeichen zu sehen sein
+- Die Gewinnprüfung kann als spätere Erweiterung folgen

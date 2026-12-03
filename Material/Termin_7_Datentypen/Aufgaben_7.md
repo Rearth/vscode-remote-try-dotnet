@@ -1,111 +1,106 @@
 ## Aufgabe 1: Einkaufsliste
 
-**Ziel:** Ein Array erstellen und mit Werten füllen.
+Erstellen Sie ein Array und füllen Sie seine Plätze einzeln.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `string`-Array namens `einkaufsliste` mit einer festen Größe von 4.
-2.  Weisen Sie den vier Plätzen im Array nacheinander die Werte "Milch", "Brot", "Butter" und "Eier" zu. Verwenden Sie dafür den Index-Zugriff (`einkaufsliste[0] = ...`).
-3.  Geben Sie das Element an der dritten Stelle (Index 2) auf der Konsole aus.
+1. Erstellen Sie ein `string`-Array `einkaufsliste` mit vier Plätzen.
+2. Weisen Sie über die Indizes der Reihe nach `"Milch"`, `"Brot"`, `"Butter"` und `"Eier"` zu.
+3. Geben Sie das Element an der dritten Stelle aus.
 
-Note:
-- Diese Aufgabe festigt die grundlegende Syntax von Deklaration, Initialisierung und Zugriff.
-- Achten Sie darauf, dass die Studierenden den Unterschied zwischen der dritten *Stelle* und dem *Index* 2 verstehen.
+Die erwartete Ausgabe ist `Butter`.
 
 ---
 
 ## Aufgabe 2: Lottozahlen
 
-**Ziel:** Ein Array direkt bei der Erstellung mit Werten initialisieren.
+Initialisieren Sie ein Array mit bekannten Werten und ändern Sie danach einen Eintrag.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `int`-Array namens `lottozahlen`.
-2.  Initialisieren Sie es direkt mit den folgenden 6 Zahlen: `4, 8, 15, 16, 23, 42`. Verwenden Sie die `{}`-Syntax.
-3.  Ändern Sie die zweite Zahl (Index 1) auf den Wert `9`.
-4.  Geben Sie die erste und die letzte Zahl des Arrays auf der Konsole aus.
+1. Erstellen Sie ein `int`-Array `lottozahlen` mit den Werten `4, 8, 15, 16, 23, 42`. Verwenden Sie die Schreibweise mit `{ }`.
+2. Ändern Sie die zweite Zahl auf `9`.
+3. Geben Sie die erste und die letzte Zahl aus. Berechnen Sie den letzten Index mit `.Length`.
 
-Note:
-- Hier wird die verkürzte Initialisierung geübt.
-- Die Aufgabe, die letzte Zahl auszugeben, kann zu einer Diskussion über `lottozahlen.Length - 1` führen.
+Die erwartete Ausgabe ist zuerst `4`, dann `42`.
 
 ---
 
 ## Aufgabe 3: Alle Personen begrüßen
 
-**Ziel:** Ein Array mit einer `foreach`-Schleife durchlaufen.
-
-**Aufgaben:**
-1.  Erstellen Sie ein `string`-Array `freunde` mit den Namen von drei Ihrer Freunde.
-2.  Schreiben Sie eine `foreach`-Schleife, die jeden Namen aus dem Array ausgibt.
-3.  Die Ausgabe sollte für jeden Freund "Hallo, [Name]!" lauten, wobei `[Name]` der jeweilige Name aus dem Array ist.
-
-Note:
-- Diese Aufgabe zeigt den Vorteil der `foreach`-Schleife für einfache Lese-Operationen.
-- Sie ist ideal, um die Syntax von `foreach` zu verinnerlichen.
+1. Erstellen Sie ein `string`-Array `freunde` mit drei Namen.
+2. Geben Sie mit `foreach` für jeden Namen eine Begrüßung in einer eigenen Zeile aus.
+3. Verwenden Sie das Format `Hallo, Anna!` mit dem jeweiligen Namen.
 
 ---
 
 ## Aufgabe 4: Notendurchschnitt berechnen
 
-**Ziel:** Mit einer `for`-Schleife die Summe der Elemente eines Arrays berechnen.
+1. Erstellen Sie ein `int`-Array `testNoten` mit den Werten `1, 3, 2, 1, 4`.
+2. Legen Sie vor der Schleife eine `double`-Variable `summe` mit dem Startwert `0` an.
+3. Addieren Sie in einer `for`-Schleife jede Note zu `summe`. Geben Sie die Summe nach der Schleife aus.
+4. **Bonus:** Geben Sie auch den Durchschnitt aus (`summe / testNoten.Length`).
 
-**Aufgaben:**
-1.  Erstellen Sie ein `int`-Array `testNoten` mit den Werten `1, 3, 2, 1, 4`.
-2.  Erstellen Sie eine `double`-Variable `summe` und initialisieren Sie sie mit `0`.
-3.  Schreiben Sie eine `for`-Schleife, die alle Noten im Array zu `summe` addiert.
-4.  Geben Sie am Ende die Gesamtsumme auf der Konsole aus.
-5.  **Bonus:** Berechnen und geben Sie auch den Durchschnitt aus (`summe / testNoten.Length`).
-
-Note:
-- Hier wird bewusst eine `for`-Schleife nahegelegt, obwohl `foreach` auch ginge.
-- Die Aufgabe erfordert eine Hilfsvariable (`summe`), ein häufiges Muster.
-- Der Bonus erfordert eine Typumwandlung (implizit, da `summe` ein `double` ist), was ein guter Diskussionspunkt ist.
+Die Summe ist 11, der Durchschnitt 2,2.
 
 ---
 
-## Aufgabe 5: Tic-Tac-Toe-Feld (einfach)
+## Aufgabe 5: Tic-Tac-Toe-Feld
 
-**Ziel:** Ein 2D-Array erstellen und einen Wert darin platzieren.
+1. Erstellen Sie ein zweidimensionales `char`-Array `spielfeld` mit drei Zeilen und drei Spalten.
+2. Füllen Sie das Feld mit Punkten (`'.'`). Platzieren Sie dann `'X'` in der Mitte und `'O'` oben links.
+3. Geben Sie das Feld mit zwei verschachtelten `for`-Schleifen aus.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `char` 2D-Array namens `spielfeld` mit 3 Zeilen und 3 Spalten.
-2.  Platzieren Sie das Zeichen 'X' in der Mitte des Feldes (Zeile 1, Spalte 1).
-3.  Platzieren Sie das Zeichen 'O' in der Ecke oben links (Zeile 0, Spalte 0).
-4.  Geben Sie das Gesamte Spielfeld auf der Console aus (mittels 2 verschachtelten Schleifen)
+**Erwartete Ausgabe**
 
-Note:
-- Diese Aufgabe festigt die Syntax für die Erstellung und den Zugriff auf 2D-Arrays.
-- Sie ist die direkte Vorbereitung für die finale, größere Aufgabe.
+```text
+O . .
+. X .
+. . .
+```
+
+---
+
+## Zusatzaufgabe: Sitzplan
+
+1. Legen Sie mit einem zweidimensionalen `int`-Array einen Sitzplan mit zwei Zeilen und vier Spalten an. Eine `0` steht für einen freien Platz, eine `1` für einen belegten.
+2. Belegen Sie den vierten Platz in der ersten Zeile und den ersten Platz in der zweiten Zeile.
+3. Geben Sie beide Zeilen mit verschachtelten Schleifen aus.
+
+**Erwartete Ausgabe**
+
+```text
+0 0 0 1
+1 0 0 0
+```
 
 ---
 
 ## Aufgabe 6: Ampelsteuerung
 
-**Ziel:** Einen `enum` für einen einfachen Zustand definieren und verwenden.
-
-**Aufgaben:**
-1.  Definieren Sie einen `enum` namens `Ampelphase` mit den Werten `Rot`, `Gelb`, `Gruen`.
-2.  Erstellen Sie eine Variable `aktuellePhase` vom Typ `Ampelphase` und weisen Sie ihr den Wert `Ampelphase.Gruen` zu.
-3.  Schreiben Sie eine `if`-Anweisung, die prüft, ob `aktuellePhase` gleich `Ampelphase.Gruen` ist.
-4.  Wenn die Bedingung zutrifft, geben Sie "Du darfst gehen!" auf der Konsole aus.
-
-Note:
-- Eine sehr grundlegende Aufgabe, um die Enum-Syntax und den Vergleich zu festigen.
-- Dies zeigt den praktischen Nutzen von Enums zur Darstellung von Zuständen.
+1. Definieren Sie den Typ `Ampelphase` mit den Werten `Rot`, `Gelb` und `Gruen`. Setzen Sie die Typdefinition in `Program.cs` unter die Anweisungen des Hauptprogramms.
+2. Erstellen Sie im Hauptprogramm die Variable `aktuellePhase` vom Typ `Ampelphase`. Weisen Sie ihr `Ampelphase.Gruen` zu.
+3. Prüfen Sie mit `if`, ob die Ampel grün ist. Geben Sie in diesem Fall `Du darfst gehen!` aus.
+4. Testen Sie Ihr Programm auch mit `Ampelphase.Rot`. In diesem Fall bleibt die Ausgabe leer.
 
 ---
 
 ## Aufgabe 7: Interaktives Tic-Tac-Toe
 
-**Ziel:** Eine primitive, partiell spielbare Version von Tic-Tac-Toe erstellen.
+Bauen Sie das Feld aus Aufgabe 5 zu einem einfachen Spiel aus, bei dem zwei Personen abwechselnd ein Zeichen setzen.
 
-**Aufgaben:**
-1.  Erstellen Sie ein `char` 2D-Array `spielfeld` (3x3) und füllen Sie es mit Leerzeichen (`' '`).
-2.  Erstellen Sie eine `char` Variable `aktuellerSpieler` und setzen Sie sie auf `'X'`.
-3.  Starten Sie eine Endlosschleife (`while (true)`).
-4.  **Innerhalb der Schleife:**
-    a. Geben Sie das aktuelle Spielfeld mit verschachtelten `for`-Schleifen aus.
-    b. Fragen Sie den aktuellen Spieler nach seinem Zug (z.B. "Spieler X, gib Zeile und Spalte ein (z.B. 1 1):").
-    c. Lesen Sie die Eingabe des Benutzers mit `Console.ReadLine()`.
-    d. Zerlegen Sie die Eingabe in zwei Zahlen für Zeile und Spalte. **Tipp:** `input.Split(' ')` und `int.Parse()`. Denken Sie daran, 1 abzuziehen, um auf den Array-Index (0-2) zu kommen!
-    e. Setzen Sie das Zeichen von `aktuellerSpieler` an die eingegebene Position im `spielfeld`.
-    f. Wechseln Sie den Spieler: Wenn `aktuellerSpieler` 'X' war, wird er 'O', ansonsten wird er wieder 'X'.
+### Spielfeld und Schleife vorbereiten
+
+1. Erstellen Sie ein zweidimensionales `char`-Array `spielfeld` mit drei Zeilen und drei Spalten. Füllen Sie es mit Leerzeichen (`' '`).
+2. Legen Sie eine `char`-Variable `aktuellerSpieler` an. Starten Sie mit `'X'`.
+3. Starten Sie mit `while (true)` eine Schleife und geben Sie darin das Feld mit zwei verschachtelten `for`-Schleifen aus.
+
+### Einen Zug einlesen und ausführen
+
+Ergänzen Sie nach der Spielfeldausgabe in derselben Schleife die folgenden Schritte.
+
+1. Fragen Sie den aktuellen Spieler nach Zeile und Spalte. Beide Positionen liegen zwischen `1` und `3` und werden mit genau einem Leerzeichen eingegeben, etwa `2 1`. Lesen Sie die Zeile mit `Console.ReadLine()`.
+2. Zerlegen Sie die Eingabe mit `Split(' ')` und wandeln Sie die Teile mit `int.Parse` um. Ziehen Sie von beiden Zahlen `1` ab, um die Array-Indizes zu erhalten.
+3. Setzen Sie das Spielzeichen an die berechnete Position im Feld. Wechseln Sie mit `if` und `else` zwischen `'X'` und `'O'`.
+
+Für diese Version können Sie gültige Eingaben auf freie Felder voraussetzen. Beenden Sie das Spiel in der Konsole mit Strg+C.
+
+Zum Testen spielt `X` den Zug `2 1`, danach spielt `O` den Zug `1 3`. Anschließend steht `X` in der zweiten Zeile links und `O` in der ersten Zeile rechts.
+
+Das Skript zeigt an einem kurzen Beispiel, wie aus `2 1` die Indizes `1` und `0` entstehen. [Einen Spielzug als Text einlesen](Informatik_7_datentypen_script.md#7-einen-spielzug-als-text-einlesen)
